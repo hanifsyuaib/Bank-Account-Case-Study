@@ -1,0 +1,12 @@
+namespace BankAccount
+
+features
+	BankAccount 
+		optional
+			Overdraft
+			Interest
+				optional
+					InterestEstimation
+			CreditWorthiness
+			DailyLimit
+
