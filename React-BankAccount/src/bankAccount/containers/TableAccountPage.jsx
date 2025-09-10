@@ -27,7 +27,7 @@ const [listAccount, setListAccount] = useState()
 	
 	
 	
-
+/*
 useEffect(() => {
 		const fetchData = async () => {
 			try {
@@ -40,6 +40,29 @@ useEffect(() => {
 		}
 		fetchData()
   	}, [])
+*/
+
+useEffect(() => {
+  const fetchData = async () => {
+    try {
+      setIsLoading(prev => ({ ...prev, tableAccount: true }))
+      const response = await getListAccount()
+      if (response && response.data) {
+        setListAccount(response.data.data || response.data || [])
+      } else {
+        console.warn("No response or invalid response from getListAccount")
+        setListAccount([])
+      }
+    } catch (error) {
+      console.error("Failed to fetch accounts:", error)
+      setListAccount([]) 
+    } finally {
+      setIsLoading(prev => ({ ...prev, tableAccount: false }))
+    }
+  }
+
+  fetchData()
+}, [])
 
 	
 	useEffect(() => {

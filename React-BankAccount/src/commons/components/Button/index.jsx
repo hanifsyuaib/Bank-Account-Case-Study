@@ -15,7 +15,8 @@ const Button = ({
   size = "md",
 }) => {
   const interfaceKit = useAppearance();
-  const buttonStyle = (kit ?? interfaceKit).button[variant];
+  // const buttonStyle = (kit ?? interfaceKit).button[variant];
+  const buttonStyle = (kit ?? interfaceKit)?.button?.[variant] ?? "primary";
   const buttonVariant = BUTTON_CLASSNAMES[buttonStyle];
   const buttonSize = BUTTON_SIZES[size];
 
@@ -40,6 +41,9 @@ Button.propTypes = {
   className: PropTypes.string,
   variant: PropTypes.oneOf(["primary", "secondary", "tertiary", "neutral"]),
   type: PropTypes.oneOf(["button", "submit", "reset"]),
-  kit: PropTypes.string,
+  //kit: PropTypes.string,
+  kit: PropTypes.shape({
+    button: PropTypes.objectOf(PropTypes.string),
+  }),
   size: PropTypes.oneOf(["sm", "md", "lg"]),
 };

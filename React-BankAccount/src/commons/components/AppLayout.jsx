@@ -12,6 +12,8 @@ import Footer from "./Footer";
 import HeaderContext from "./Header/HeaderContext";
 import Sidebar from "./Navigation/Sidebar";
 import { useLocation } from "react-router";
+import staticPageDB from "@/staticPage/data/static-page-db.json";
+
 
 const AppLayout = ({ children }) => {
   const [isLoading, setIsLoading] = useState(false);
@@ -21,6 +23,7 @@ const AppLayout = ({ children }) => {
   const { pathname } = useLocation();
   const toggleRef = useRef(null);
 
+  /*
   useEffect(() => {
     if (!colorTheme) {
       setIsLoading(true);
@@ -28,6 +31,30 @@ const AppLayout = ({ children }) => {
         .get(`${environment.staticServerApi}/appearance`)
         .then((res) => setAppearance(res.data))
         .catch((error) => console.error(error))
+        .finally(() => setIsLoading(false));
+    }
+  }, []);
+  */
+
+  useEffect(() => {
+    if (!colorTheme) {
+      setIsLoading(true);
+
+      axios
+        .get(`${environment.staticServerApi}/appearance`)
+        .then((res) => {
+          if (res?.data) {
+            setAppearance(res.data);
+          } else {
+            console.warn("Empty response from API, falling back to local JSON");
+            setAppearance(staticPageDB.appearance);
+          }
+        })
+        .catch((error) => {
+          console.error("Error fetching appearance from API:", error);
+          console.warn("Falling back to local JSON");
+          setAppearance(staticPageDB.appearance);
+        })
         .finally(() => setIsLoading(false));
     }
   }, []);

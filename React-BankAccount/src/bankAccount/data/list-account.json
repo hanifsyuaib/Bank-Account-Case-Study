@@ -1,0 +1,12 @@
+[
+  { "id": "ACC001", "balance": 1500 },
+  { "id": "ACC002", "balance": 3200 },
+  { "id": "ACC003", "balance": 780 },
+  { "id": "ACC004", "balance": 10500 },
+  { "id": "ACC005", "balance": 250 },
+  { "id": "ACC006", "balance": 6000 },
+  { "id": "ACC007", "balance": 430 },
+  { "id": "ACC008", "balance": 8900 },
+  { "id": "ACC009", "balance": 120 },
+  { "id": "ACC010", "balance": 4100 }
+]

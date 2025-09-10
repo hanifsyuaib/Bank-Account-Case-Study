@@ -9,6 +9,8 @@ import { Button } from "@/commons/components";
 import { FiEdit } from "react-icons/fi";
 import { useAuth } from "@/commons/auth";
 
+import staticPageDb from "@/staticpage/data/static-page-db.json";
+
 const StaticPageDetail = ({ slug = "" }) => {
   const { staticPageId } = useParams();
   const navigate = useNavigate();
@@ -33,6 +35,7 @@ const StaticPageDetail = ({ slug = "" }) => {
       head.appendChild(style);
     };
 
+    /*
     const fetchData = async () => {
       try {
         const response = await axios.get(
@@ -49,6 +52,40 @@ const StaticPageDetail = ({ slug = "" }) => {
         setErrorMessage(
           e?.response?.statusText || "Failed, please try again later!",
         );
+      }
+    };
+    */
+
+    const pageKey = slug || staticPageId;
+
+    const fetchData = async () => {
+      try {
+        const response = await axios.get(
+          `${environment.staticServerApi}/static-data/${pageKey}`
+        );
+
+        setStyleElement(response.data.cssData || "");
+        setHtmlData(response.data.htmlData || "");
+        setIsError(false);
+        setErrorMessage("");
+      } catch (e) {
+        console.warn("Falling back to local JSON:", e.message);
+
+        const localPage = staticPageDb["static-data"].find(
+          (p) => p.id === pageKey
+        );
+
+        if (localPage) {
+          setStyleElement(localPage.cssData || "");
+          setHtmlData(localPage.htmlData || "");
+          setIsError(false);
+          setErrorMessage("");
+        } else {
+          setIsError(true);
+          setErrorMessage("Page not found in local data!");
+        }
+      } finally {
+        setIsLoading(false);
       }
     };
 

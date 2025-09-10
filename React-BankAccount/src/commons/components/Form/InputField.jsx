@@ -6,8 +6,10 @@ import { INPUT_CLASSNAMES } from "./variants";
 const InputField = forwardRef(function InputField(props, ref) {
   const { label, className, fieldState, kit } = props;
   const interfaceKit = useAppearance();
-  const inputStyle = (kit ?? interfaceKit).input;
-  const inputVariant = INPUT_CLASSNAMES[inputStyle];
+  // const inputStyle = (kit ?? interfaceKit).input;
+  // const inputVariant = INPUT_CLASSNAMES[inputStyle];
+  const inputStyle = (kit ?? interfaceKit)?.input ?? "default";
+  const inputVariant = INPUT_CLASSNAMES[inputStyle] ?? "";
 
   return (
     <div className="form-control break-inside-avoid">

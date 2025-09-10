@@ -20,15 +20,18 @@ export default defineConfig(({ mode }) => {
       },
     },
     server: {
-      port: env.VITE_PORT ?? 3000,
+      // port: env.VITE_PORT ?? 3000,
+      port: 3001,
       proxy: {
         "/api/": {
-          target: env.VITE_BACKEND_URL,
+          // target: env.VITE_BACKEND_URL,
+          target: "http://localhost:7776",
           changeOrigin: true,
           rewrite: (path) => path.replace(/^\/api\//, ""),
         },
         "/static/": {
-          target: env.VITE_STATIC_SERVER_URL,
+          // target: env.VITE_STATIC_SERVER_URL,
+          target: "http://localhost:3003",
           changeOrigin: true,
           rewrite: (path) => path.replace(/^\/static\//, ""),
         },
@@ -44,7 +47,8 @@ export default defineConfig(({ mode }) => {
       sourcemap: true,
     },
     preview: {
-      port: env.VITE_PORT ?? 3000,
+      // port: env.VITE_PORT ?? 3000,
+      port: 3001,
     },
   };
 });
